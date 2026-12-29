@@ -1,5 +1,11 @@
 [
   {
+    "id": "note-dpdk-dynamic-memory",
+    "date": "2026-12-29",
+    "title": "DPDK 动态内存：实测 socket-limit 与大页释放",
+    "topic": "高性能网络"
+  },
+  {
     "id": "note-qemu-serial-console",
     "date": "2026-12-29",
     "title": "QEMU 串口控制台：stdio、Unix socket 与登录提示",
