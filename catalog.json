@@ -1,5 +1,11 @@
 [
   {
+    "id": "note-dpdk-qinq-pcap",
+    "date": "2026-12-29",
+    "title": "DPDK QinQ：用离线 PCAP 验证双层 VLAN",
+    "topic": "高性能网络"
+  },
+  {
     "id": "note-dpdk-dynamic-memory",
     "date": "2026-12-29",
     "title": "DPDK 动态内存：实测 socket-limit 与大页释放",
