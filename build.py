@@ -69,7 +69,7 @@ def render_markdown(body, row, published, used):
                 match = re.fullmatch(r'/force_eagle/article/details/(\d+)/?', parsed.path)
                 if parsed.hostname == 'blog.csdn.net' and match and match[1] in published and not parsed.fragment:
                     token.attrSet('href', f'../{match[1]}/')
-                elif href and not parsed.scheme and not parsed.netloc and not href.startswith('#'):
+                elif row.get('source') and href and not parsed.scheme and not parsed.netloc and not href.startswith('#'):
                     # Preserve unresolved relative targets in their original context.
                     from urllib.parse import urljoin
                     token.attrSet('href', urljoin(row['source'], href))
@@ -84,13 +84,16 @@ def main():
     catalog = json.loads((ROOT / 'catalog.json').read_text())
     published = {row['id'] for row in catalog}
     assert len(published) == len(catalog)
-    assert all(re.fullmatch(r'\d+', i) for i in published)
+    assert all(re.fullmatch(r'(?:[0-9]+|note-[a-z0-9]+(?:-[a-z0-9]+)*)', i) for i in published)
     assert {p.stem for p in (ROOT / 'articles').glob('*.md')} == published
     for row in catalog:
         assert row['topic'] in TOPICS
-        assert row['source'] == f"https://blog.csdn.net/force_eagle/article/details/{row['id']}"
+        if row['id'].startswith('note-'):
+            assert row.get('source') is None
+        else:
+            assert row['source'] == f"https://blog.csdn.net/force_eagle/article/details/{row['id']}"
         date.fromisoformat(row['date'])
-    catalog.sort(key=lambda row: (row['date'], int(row['id'])), reverse=True)
+    catalog.sort(key=lambda row: (row['date'], int(row['id']) if row['id'].isdigit() else 0, row['id']), reverse=True)
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / 'ui', DIST / 'ui')
@@ -98,7 +101,9 @@ def main():
     counts = Counter(row['topic'] for row in catalog)
     years = sorted({row['date'][:4] for row in catalog}, reverse=True)
     for slot, row in enumerate(catalog):
-        i, title, topic, stamp, source = (esc(row[k]) for k in ['id', 'title', 'topic', 'date', 'source'])
+        i, title, topic, stamp = (esc(row[k]) for k in ['id', 'title', 'topic', 'date'])
+        origin = (f'<a href="{esc(row["source"])}">CSDN 原文 ↗</a><span>示例与配置以发布时的版本为准。</span>'
+                  if row.get('source') else '<span>个人笔记整理稿 · 日期为本站整理发布日</span>')
         body, headings = render_markdown((ROOT / 'articles' / f'{i}.md').read_text(), row, published, used)
         toc_items = ''.join(f'<li class="depth-{level}"><a href="#{section}">{esc(label)}</a></li>'
                             for level, section, label in headings)
@@ -113,7 +118,7 @@ def main():
 <a class="back" href="../../#archive">← 文章归档</a>
 <div class="reader">
 <article class="article"><header><p class="eyebrow">{topic} <span> / </span> <time datetime="{stamp}">{stamp}</time></p>
-<h1>{title}</h1><p class="note"><a href="{source}">CSDN 原文 ↗</a><span>示例与配置以发布时的版本为准。</span></p></header>
+<h1>{title}</h1><p class="note">{origin}</p></header>
 <div class="prose">{body}</div>
 <nav class="adjacent" aria-label="相邻文章">{''.join(adjacent)}</nav></article>
 {toc}</div>''', description=f'{row["topic"]} · {row["title"]}'))
@@ -144,7 +149,7 @@ def main():
 <path d="M30 165H69L107 127V40H170M213 153V182H292L320 157H349" class="trace faint"/>
 <g class="nodes"><circle cx="90" cy="208" r="5"/><circle cx="144" cy="153" r="5"/><circle cx="213" cy="153" r="8"/><circle cx="260" cy="104" r="5"/><circle cx="349" cy="41" r="4"/><circle cx="349" cy="210" r="4"/><circle cx="349" cy="104" r="4"/></g>
 <text x="28" y="33">FIG 01 / SIGNAL PATH</text><text x="265" y="260">SYSTEMS · NET</text></svg>
-<div class="stats"><span><strong>{len(catalog)}</strong> 篇文章</span><span><strong>{len(counts)}</strong> 个主题</span><span><strong>{years[-1]}–{years[0]}</strong> 原始发表年份</span></div>
+<div class="stats"><span><strong>{len(catalog)}</strong> 篇文章</span><span><strong>{len(counts)}</strong> 个主题</span><span><strong>{years[-1]}–{years[0]}</strong> 收录年份</span></div>
 </section>
 <section id="topics" class="section" aria-labelledby="topics-title"><p class="eyebrow">01 / TOPICS</p>
 <h2 id="topics-title">按主题浏览</h2><div class="topics">{tiles}</div></section>

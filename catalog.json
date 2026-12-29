@@ -1,5 +1,41 @@
 [
   {
+    "id": "note-cgroup-v2-resources",
+    "date": "2026-12-29",
+    "title": "cgroup v2：读懂 CPU 配额、内存压力与资源控制",
+    "topic": "系统与硬件"
+  },
+  {
+    "id": "note-perf-record-report",
+    "date": "2026-12-29",
+    "title": "Linux perf：从事件计数到热点报告",
+    "topic": "系统与硬件"
+  },
+  {
+    "id": "note-qemu-virtio-9p",
+    "date": "2026-12-29",
+    "title": "QEMU virtio-9p：用 mount tag 共享宿主机目录",
+    "topic": "系统与硬件"
+  },
+  {
+    "id": "note-qemu-virtio-rss",
+    "date": "2026-12-29",
+    "title": "QEMU virtio-net：验证多队列与 RSS",
+    "topic": "高性能网络"
+  },
+  {
+    "id": "note-dracut-initramfs",
+    "date": "2026-12-29",
+    "title": "Dracut：检查 initramfs 与定位早期启动故障",
+    "topic": "系统与硬件"
+  },
+  {
+    "id": "note-dpdk-memif",
+    "date": "2026-12-29",
+    "title": "DPDK memif：从连接建立到收发验证",
+    "topic": "高性能网络"
+  },
+  {
     "id": "121513463",
     "date": "2021-11-24",
     "title": "DPDK X710 DDP PPPoE 实践",

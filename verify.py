@@ -25,7 +25,8 @@ def main():
     assert {href + 'index.html' for tag, href in home.links if tag == 'a' and href.startswith('posts/')} == expected
     for row in catalog:
         doc = Document(dist / 'posts' / row['id'] / 'index.html')
-        assert ('a', row['source']) in doc.links
+        if row.get('source'):
+            assert ('a', row['source']) in doc.links
     errors = []
     for path in dist.rglob('*.html'):
         for tag, href in Document(path).links:
