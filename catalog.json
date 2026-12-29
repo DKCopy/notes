@@ -1,5 +1,11 @@
 [
   {
+    "id": "note-qemu-serial-console",
+    "date": "2026-12-29",
+    "title": "QEMU 串口控制台：stdio、Unix socket 与登录提示",
+    "topic": "系统与硬件"
+  },
+  {
     "id": "note-cgroup-v2-resources",
     "date": "2026-12-29",
     "title": "cgroup v2：读懂 CPU 配额、内存压力与资源控制",
