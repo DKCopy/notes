@@ -8,6 +8,8 @@ const entries = [...document.querySelectorAll('.entries li')].map(item => ({
   item,
   text: (item.textContent + ' ' + item.dataset.id).normalize('NFKC').toLowerCase(),
 }));
+const initial = new URLSearchParams(location.search).get('topic');
+if (initial && [...topic.options].some(option => option.value === initial)) topic.value = initial;
 function filter() {
   const words = query.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
   let count = 0;
@@ -21,5 +23,19 @@ function filter() {
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('input', filter);
 form.addEventListener('change', filter);
+form.addEventListener('reset', () => requestAnimationFrame(filter));
+document.querySelectorAll('[data-filter-topic]').forEach(link => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  form.reset();
+  topic.value = link.dataset.filterTopic;
+  const url = new URL(location.href);
+  url.searchParams.delete('topic');
+  url.hash = 'archive';
+  history.replaceState(null, '', url);
+  filter();
+  document.querySelector('#archive').scrollIntoView();
+  query.focus({preventScroll: true});
+}));
 form.hidden = false;
 filter();

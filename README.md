@@ -1,4 +1,4 @@
-# 力鹰技术笔记
+# DKCopy 技术笔记
 
 从 [force_eagle 的 CSDN 博客](https://blog.csdn.net/force_eagle) 迁移的技术选集，按文章原始日期归档。网站提供标题搜索、主题和年份筛选；旧版本配置保留其历史背景。
 
