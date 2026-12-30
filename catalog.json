@@ -588,9 +588,10 @@
   {
     "id": "7573556",
     "date": "2012-05-16",
-    "title": "Tilera 缓存控制",
+    "title": "Tilera 阅读笔记：缓存一致性与内存顺序",
     "topic": "系统与硬件",
-    "source": "https://blog.csdn.net/force_eagle/article/details/7573556"
+    "source": "https://blog.csdn.net/force_eagle/article/details/7573556",
+    "revision": "2026-12-30"
   },
   {
     "id": "7541475",
@@ -688,7 +689,8 @@
     "date": "2010-12-14",
     "title": "用 tcpdump 筛选 TCP 标志位组合",
     "topic": "网络协议与运维",
-    "source": "https://blog.csdn.net/force_eagle/article/details/6074946"
+    "source": "https://blog.csdn.net/force_eagle/article/details/6074946",
+    "revision": "2026-12-30"
   },
   {
     "id": "5894675",
@@ -709,7 +711,8 @@
     "date": "2009-12-26",
     "title": "Linux 内核：用线程和回调处理 sk_buff 队列",
     "topic": "系统与硬件",
-    "source": "https://blog.csdn.net/force_eagle/article/details/5083315"
+    "source": "https://blog.csdn.net/force_eagle/article/details/5083315",
+    "revision": "2026-12-30"
   },
   {
     "id": "5061306",
@@ -721,9 +724,10 @@
   {
     "id": "4592271",
     "date": "2009-09-25",
-    "title": "在linux内核中修改TCP MSS值",
+    "title": "TCP MSS 与 MTU：为什么两个方向的上限不同",
     "topic": "网络协议与运维",
-    "source": "https://blog.csdn.net/force_eagle/article/details/4592271"
+    "source": "https://blog.csdn.net/force_eagle/article/details/4592271",
+    "revision": "2026-12-30"
   },
   {
     "id": "4555314",
@@ -749,9 +753,10 @@
   {
     "id": "4347329",
     "date": "2009-07-14",
-    "title": "C++中回调(CallBack)的使用方法",
+    "title": "C++11 回调：用 lambda 绑定对象与成员函数",
     "topic": "语言与构建",
-    "source": "https://blog.csdn.net/force_eagle/article/details/4347329"
+    "source": "https://blog.csdn.net/force_eagle/article/details/4347329",
+    "revision": "2026-12-30"
   },
   {
     "id": "4338035",
@@ -770,9 +775,10 @@
   {
     "id": "4326662",
     "date": "2009-07-07",
-    "title": "linux下通过netlink 获取系统路由及接口地址信息",
+    "title": "Linux rtnetlink：分别查询接口地址与路由",
     "topic": "网络协议与运维",
-    "source": "https://blog.csdn.net/force_eagle/article/details/4326662"
+    "source": "https://blog.csdn.net/force_eagle/article/details/4326662",
+    "revision": "2026-12-30"
   },
   {
     "id": "4236611",
@@ -906,5 +912,53 @@
     "title": "用共享内存管理结构体数据",
     "topic": "系统与硬件",
     "source": "https://blog.csdn.net/force_eagle/article/details/8727"
+  },
+  {
+    "id": "2629123",
+    "date": "2008-07-09",
+    "title": "Linux 外部内核模块：最小 Makefile 与构建目录",
+    "topic": "系统与硬件",
+    "source": "https://blog.csdn.net/force_eagle/article/details/2629123",
+    "revision": "2026-12-30"
+  },
+  {
+    "id": "7494223",
+    "date": "2012-04-24",
+    "title": "GCC：区分构建信息、目标平台与内置 specs",
+    "topic": "语言与构建",
+    "source": "https://blog.csdn.net/force_eagle/article/details/7494223",
+    "revision": "2026-12-30"
+  },
+  {
+    "id": "7626217",
+    "date": "2012-06-02",
+    "title": "C 函数指针：用数组选择回调",
+    "topic": "语言与构建",
+    "source": "https://blog.csdn.net/force_eagle/article/details/7626217",
+    "revision": "2026-12-30"
+  },
+  {
+    "id": "7973354",
+    "date": "2012-09-13",
+    "title": "用 svnadmin 迁移仓库并核对修订历史",
+    "topic": "语言与构建",
+    "source": "https://blog.csdn.net/force_eagle/article/details/7973354",
+    "revision": "2026-12-30"
+  },
+  {
+    "id": "7999153",
+    "date": "2012-09-20",
+    "title": "Bash 快捷键：编辑命令行与控制前台作业",
+    "topic": "系统与硬件",
+    "source": "https://blog.csdn.net/force_eagle/article/details/7999153",
+    "revision": "2026-12-30"
+  },
+  {
+    "id": "9026839",
+    "date": "2013-06-04",
+    "title": "GCC LTO：用两个编译单元比较链接结果",
+    "topic": "语言与构建",
+    "source": "https://blog.csdn.net/force_eagle/article/details/9026839",
+    "revision": "2026-12-30"
   }
 ]

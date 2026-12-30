@@ -27,6 +27,13 @@ def main():
         doc = Document(dist / 'posts' / row['id'] / 'index.html')
         if row.get('source'):
             assert ('a', row['source']) in doc.links
+    archive = json.loads((root / 'csdn-index.json').read_text())
+    listing = Document(dist / 'csdn/index.html')
+    targets = {href for tag, href in listing.links if tag == 'a'}
+    for item in archive:
+        key = item['id']
+        url = f'../posts/{key}/' if f'posts/{key}/index.html' in actual else f'https://blog.csdn.net/force_eagle/article/details/{key}'
+        assert url in targets, url
     errors = []
     for path in dist.rglob('*.html'):
         for tag, href in Document(path).links:

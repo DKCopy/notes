@@ -104,6 +104,8 @@ def main():
         i, title, topic, stamp = (esc(row[k]) for k in ['id', 'title', 'topic', 'date'])
         origin = (f'<a href="{esc(row["source"])}">CSDN 原文 ↗</a><span>示例与配置以发布时的版本为准。</span>'
                   if row.get('source') else '<span>个人笔记整理稿 · 日期为本站整理发布日</span>')
+        if row.get('revision'):
+            origin = f'<a href="{esc(row["source"])}">CSDN 原文 ↗</a><span>原文日期见上 · 本站修订于 {date.fromisoformat(row["revision"])}</span>'
         body, headings = render_markdown((ROOT / 'articles' / f'{i}.md').read_text(), row, published, used)
         toc_items = ''.join(f'<li class="depth-{level}"><a href="#{section}">{esc(label)}</a></li>'
                             for level, section, label in headings)
@@ -129,6 +131,21 @@ def main():
         dest = DIST / 'assets' / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / 'assets' / rel, dest)
+    archive = json.loads((ROOT / 'csdn-index.json').read_text())
+    indexed = {r['id'] for r in archive}
+    assert len(indexed) == len(archive) and all(i.isdigit() for i in indexed)
+    local = {r['id']:r['title'] for r in catalog if r.get('source')}
+    links = []
+    for item in sorted(archive, key=lambda x:x['date'], reverse=True):
+        key = item['id']
+        label = '本站正文' if key in local else 'CSDN 原文 ↗'
+        url = f'../posts/{key}/' if key in local else f'https://blog.csdn.net/force_eagle/article/details/{key}'
+        title = esc(local.get(key, item['title']))
+        links.append(f'<li><time>{date.fromisoformat(item["date"])}</time><a href="{url}">{title}</a><span>{label}</span></li>')
+    count = len(indexed.intersection(local))
+    write('csdn/index.html', page('历年博客索引 | ' + TITLE, '../',
+        f'<section class="section"><h1>历年博客索引</h1><p>共 {len(links)} 篇 · 本站正文 {count} 篇 · 仅原文链接 {len(links)-count} 篇</p>'
+        f'<ul class="entries">{"".join(links)}</ul></section>'))
     topic_options = ''.join(f'<option value="{esc(t)}">{esc(t)} ({counts[t]})</option>' for t in TOPICS)
     year_options = ''.join(f'<option value="{y}">{y}</option>' for y in years)
     tiles = ''.join(
@@ -153,7 +170,7 @@ def main():
 </section>
 <section id="topics" class="section" aria-labelledby="topics-title"><p class="eyebrow">01 / TOPICS</p>
 <h2 id="topics-title">按主题浏览</h2><div class="topics">{tiles}</div></section>
-<section id="archive" class="section" aria-labelledby="archive-title"><p class="eyebrow">02 / ARCHIVE</p><h2 id="archive-title">文章归档</h2>
+<section id="archive" class="section" aria-labelledby="archive-title"><p class="eyebrow">02 / ARCHIVE</p><h2 id="archive-title">文章归档</h2><p><a href="csdn/">历年博客索引（含未迁移的 CSDN 原文链接）→</a></p>
 <form id="filters" role="search" hidden>
 <label>搜索标题<input id="query" type="search" placeholder="例如：DPDK、Linux、Go"></label>
 <label>主题<select id="topic"><option value="">全部主题</option>{topic_options}</select></label>
