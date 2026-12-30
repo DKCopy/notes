@@ -29,8 +29,8 @@ def page(title, prefix, content, *, home=False, description='关于 Linux、网�
 {f'<script src="{prefix}ui/search.js" defer></script>' if home else ''}
 </head><body>
 <a class="skip" href="#main">跳到正文</a>
-<header class="bar"><div class="wrap"><a class="brand" href="{prefix}"><span>DK</span> DKCopy <small> / Notes</small></a>
-<nav aria-label="站点导航"><a href="{prefix}#topics">主题</a><a href="{prefix}#archive">归档</a><a href="https://github.com/DKCopy/notes">GitHub ↗</a><button type="button" data-theme-switch hidden aria-label="切换深色模式" aria-pressed="false">◐</button></nav></div></header>
+<header class="bar"><div class="wrap"><a class="brand" href="https://dkcopy.github.io/"><span>DK</span> DKCopy</a>
+<nav aria-label="站点导航"><a href="{prefix}">技术笔记</a><a href="{prefix}csdn/">历年索引</a><a href="https://github.com/DKCopy/notes">GitHub ↗</a><button type="button" data-theme-switch hidden aria-label="切换深色模式" aria-pressed="false">◐</button></nav></div></header>
 <main id="main" class="wrap">{content}</main>
 <footer class="wrap footer"><span>DKCopy / Technical Notes</span><nav aria-label="页脚"><a href="https://blog.csdn.net/force_eagle">CSDN 原博客 ↗</a><a href="#main">回到顶部 ↑</a></nav></footer>
 </body></html>'''
@@ -141,43 +141,40 @@ def main():
         label = '本站正文' if key in local else 'CSDN 原文 ↗'
         url = f'../posts/{key}/' if key in local else f'https://blog.csdn.net/force_eagle/article/details/{key}'
         title = esc(local.get(key, item['title']))
-        links.append(f'<li><time>{date.fromisoformat(item["date"])}</time><a href="{url}">{title}</a><span>{label}</span></li>')
+        links.append(f'<li data-year="{item["date"][:4]}" data-topic="{label}" data-id="{key}"><time>{date.fromisoformat(item["date"])}</time><a href="{url}">{title}</a><span>{label}</span><i aria-hidden="true">→</i></li>')
     count = len(indexed.intersection(local))
-    write('csdn/index.html', page('历年博客索引 | ' + TITLE, '../',
-        f'<section class="section"><h1>历年博客索引</h1><p>共 {len(links)} 篇 · 本站正文 {count} 篇 · 仅原文链接 {len(links)-count} 篇</p>'
-        f'<ul class="entries">{"".join(links)}</ul></section>'))
+    archive_years = sorted({item['date'][:4] for item in archive}, reverse=True)
+    archive_options = ''.join(f'<option>{y}</option>' for y in archive_years)
+    write('csdn/index.html', page('历年博客索引 | ' + TITLE, '../', f"""
+<section id="archive" class="section index-list"><p class="eyebrow">DKCOPY / INDEX</p>
+<h1>历年博客索引</h1><p>共 {len(links)} 篇 · 本站正文 {count} 篇 · 仅原文链接 {len(links)-count} 篇</p>
+<form id="filters" role="search" hidden>
+<label>搜索标题<input id="query" type="search" placeholder="输入标题或文章 ID"></label>
+<label>来源<select id="topic"><option value="">全部来源</option><option>本站正文</option><option>CSDN 原文 ↗</option></select></label>
+<label>年份<select id="year"><option value="">全部年份</option>{archive_options}</select></label>
+<button type="reset">清除筛选</button></form>
+<p id="result" aria-live="polite"></p><ul class="entries">{''.join(links)}</ul></section>""", home=True))
     topic_options = ''.join(f'<option value="{esc(t)}">{esc(t)} ({counts[t]})</option>' for t in TOPICS)
     year_options = ''.join(f'<option value="{y}">{y}</option>' for y in years)
     tiles = ''.join(
         f'<a class="topic-card" data-filter-topic="{esc(t)}" href="?topic={quote(t)}#archive">'
-        f'<span class="topic-number">{num} / {counts[t]} 篇</span><strong>{esc(t)}</strong>'
+        f'<strong>{esc(t)}</strong><span class="topic-number">{counts[t]}</span>'
         f'<span>{esc(desc)}</span><i aria-hidden="true">↗</i></a>'
         for t, (num, desc) in zip(TOPICS, TOPIC_INFO)
     )
     write('index.html', page(TITLE, './', f'''
-<section class="hero" aria-labelledby="site-title">
-<div class="hero-copy"><p class="eyebrow"><i></i> DKCopy / Technical Notes</p><h1 id="site-title">技术笔记<span>.</span></h1>
-<p class="intro">记录 Linux、网络与软件工程中的问题、实验和解法。</p>
-<a class="primary" href="#archive">浏览文章 <span aria-hidden="true">↓</span></a></div>
-<svg class="hero-art" viewBox="0 0 380 280" aria-hidden="true">
-<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" opacity=".2"/></pattern></defs>
-<rect x="1" y="1" width="378" height="278" rx="14" fill="url(#grid)"/>
-<path d="M30 208H90L144 153H213L260 104H349M90 208V245H208L242 210H349M144 153V75H220L253 41H349M260 104H291L320 131H349" class="trace"/>
-<path d="M30 165H69L107 127V40H170M213 153V182H292L320 157H349" class="trace faint"/>
-<g class="nodes"><circle cx="90" cy="208" r="5"/><circle cx="144" cy="153" r="5"/><circle cx="213" cy="153" r="8"/><circle cx="260" cy="104" r="5"/><circle cx="349" cy="41" r="4"/><circle cx="349" cy="210" r="4"/><circle cx="349" cy="104" r="4"/></g>
-<text x="28" y="33">FIG 01 / SIGNAL PATH</text><text x="265" y="260">SYSTEMS · NET</text></svg>
-<div class="stats"><span><strong>{len(catalog)}</strong> 篇文章</span><span><strong>{len(counts)}</strong> 个主题</span><span><strong>{years[-1]}–{years[0]}</strong> 收录年份</span></div>
-</section>
-<section id="topics" class="section" aria-labelledby="topics-title"><p class="eyebrow">01 / TOPICS</p>
-<h2 id="topics-title">按主题浏览</h2><div class="topics">{tiles}</div></section>
-<section id="archive" class="section" aria-labelledby="archive-title"><p class="eyebrow">02 / ARCHIVE</p><h2 id="archive-title">文章归档</h2><p><a href="csdn/">历年博客索引（含未迁移的 CSDN 原文链接）→</a></p>
+<section class="mast"><p class="eyebrow">DKCOPY / NOTES　 {years[-1]} — {years[0]}</p>
+<h1>技术笔记<span>.</span></h1><p>Linux 内核、网络数据面与软件工程 · {len(catalog)} 篇</p></section>
+<div class="library"><aside id="topics"><h2>按主题浏览</h2><div class="topics">{tiles}</div>
+<a class="all-index" href="csdn/">历年博客索引 · {len(links)} 篇 →</a></aside>
+<section id="archive" aria-label="文章归档">
 <form id="filters" role="search" hidden>
 <label>搜索标题<input id="query" type="search" placeholder="例如：DPDK、Linux、Go"></label>
 <label>主题<select id="topic"><option value="">全部主题</option>{topic_options}</select></label>
 <label>年份<select id="year"><option value="">全部年份</option>{year_options}</select></label>
 <button type="reset">清除筛选</button>
 </form><p id="result" aria-live="polite">{len(catalog)} 篇 · 按发布时间倒序</p>
-<ul class="entries">{''.join(cards)}</ul></section>''', home=True))
+<ul class="entries">{''.join(cards)}</ul></section></div>''', home=True))
     write('404.html', '''<!doctype html><html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>页面未找到 | DKCopy 技术笔记</title>
 <style>:root{color-scheme:light dark;font:1rem/1.7 system-ui}body{margin:4rem auto;padding:0 1.2rem;max-width:40rem}small{font-family:monospace;letter-spacing:.08em}</style>

@@ -97,3 +97,53 @@ input,select,#filters button{width:100%;min-width:0;min-height:2.45rem;padding:.
   .entries li{grid-template-columns:minmax(0,1fr) auto 1rem;gap:.2rem .5rem;padding:.62rem .3rem}
   .entries li a{grid-row:2;grid-column:1/-1}.entries span{grid-column:2}.entries i{grid-column:3}
 }
+
+/* Reading layout */
+:root{--paper:#f6f8f6;--panel:#fff;--ink:#132d29;--muted:#50645f;--line:#d7e1dc;--accent:#00694f;--soft:#e3f3ec;--button:#124b3e;--on-button:white;--trace:#268966}
+:root[data-theme=dark]{--paper:#101b19;--panel:#162622;--ink:#edf6f0;--muted:#acbfb9;--line:#354b43;--accent:#79e2b8;--soft:#203e35;--button:#91ebca;--on-button:#102820;--trace:#63ceac}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#101b19;--panel:#162622;--ink:#edf6f0;--muted:#acbfb9;--line:#354b43;--accent:#79e2b8;--soft:#203e35;--button:#91ebca;--on-button:#102820;--trace:#63ceac}}
+.bar .wrap{min-height:64px}.bar nav a{color:var(--ink);font-weight:550}
+.cover{background:#10382f;color:white;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:clamp(1.6rem,4vw,3.5rem);gap:1.25rem;border-radius:1rem;margin:2rem 0}
+.cover img{width:100%}.cover .eyebrow,.cover h1 span{color:#86eaca}
+.cover h1,.mast h1{font-size:clamp(2.4rem,5vw,4.2rem);letter-spacing:-.055em;margin:.2em 0}
+.cover p:not(.eyebrow){color:#d1e8df;max-width:25em;margin-bottom:1.5em}
+.cover .primary{background:#98f1ce;color:#0c372a}
+.picks a{display:grid;grid-template-columns:9rem 1fr auto;align-items:center;padding:1rem .3rem;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.picks a:hover,.entries a:hover{color:var(--accent)}.picks time{font:600 .8rem var(--mono);color:var(--accent)}.picks i{font-style:normal}
+.mast{margin:2.4rem 0 2rem;border-bottom:1px solid var(--line);padding-bottom:1.6rem}
+.mast h1{font-size:clamp(2.3rem,4vw,3.45rem)}.mast h1 span{color:var(--accent)}
+.mast p:last-child{margin:0;color:var(--muted)}
+.library{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:2.5rem;align-items:start}
+.library aside{position:sticky;top:5rem}.library h2{font-size:1rem;margin:0 0 1rem}
+.library .topics{display:grid;grid-template-columns:1fr;gap:.4rem}
+.library .topic-card{grid-template-columns:1fr auto;padding:.75rem;gap:.12rem}
+.library .topic-card span:last-of-type{grid-column:1/-1}.library .topic-card i{display:none}
+.library .topic-number{padding:0;margin:0;align-self:center}
+.library .topic-card.active{background:var(--soft);border-color:var(--accent)}
+.all-index{display:block;margin:1rem 0;font-size:.87rem}
+#archive,#main,#topics{scroll-margin-top:5rem}
+#filters{grid-template-columns:minmax(8rem,1fr) auto auto auto}
+#filters :is(input,select){font-size:.94rem}
+.entries li{padding-block:.95rem}.entries a{line-height:1.55}
+.index-list{max-width:60rem;margin:2.3rem auto}
+.article{border:0;background:transparent;padding:1.2rem 0}.reader{gap:3rem}
+.prose{font-size:1.0625rem;line-height:1.9}.prose pre{line-height:1.5;font-size:1rem;padding:1.25rem}
+.prose pre code{line-height:1.6}.prose th{background:var(--soft)}
+.prose :is(h2,h3,h4,h5,h6){scroll-margin-top:6rem}
+.toc a{color:var(--muted)}.toc a:hover,.toc a.current{color:var(--accent);font-weight:700}
+.copy-code{display:block;margin:1rem 0 -.8rem auto;background:var(--soft);border:1px solid var(--line);color:var(--accent);padding:.35rem .7rem;border-radius:.4rem;cursor:pointer}
+@media(max-width:900px){
+.library{display:block}.library aside{position:static}.library .topics{display:flex;flex-wrap:wrap}
+.library .topic-card{display:flex;align-items:center;gap:.45rem;padding:.4rem .65rem}
+.library .topic-card strong{font-size:.83rem}.library .topic-card span:last-of-type{display:none}
+.cover{grid-template-columns:1fr}.cover img{display:none}
+}
+@media(max-width:650px){
+#filters{grid-template-columns:1fr 1fr}#filters label:first-child,#filters button{grid-column:1/-1}
+#filters :is(input,select){font-size:1rem}
+.mast{margin:1.3rem 0;padding-bottom:1rem}.mast p:last-child{font-size:.88rem}
+.bar .wrap{gap:.25rem}.bar nav{gap:.55rem}.brand span{display:none}
+.picks a{grid-template-columns:1fr auto;gap:.35rem}.picks time{grid-column:1/-1}
+.reader{gap:.5rem}.prose{font-size:1rem}.prose pre{padding:.9rem}
+.adjacent{grid-template-columns:1fr}.article h1{font-size:1.8rem}
+}

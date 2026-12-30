@@ -11,6 +11,8 @@ const entries = [...document.querySelectorAll('.entries li')].map(item => ({
 const initial = new URLSearchParams(location.search).get('topic');
 if (initial && [...topic.options].some(option => option.value === initial)) topic.value = initial;
 function filter() {
+  document.querySelectorAll('[data-filter-topic]').forEach(a =>
+    a.classList.toggle('active', a.dataset.filterTopic === topic.value));
   const words = query.value.normalize('NFKC').trim().toLowerCase().split(/\s+/).filter(Boolean);
   let count = 0;
   for (const {item, text} of entries) {
