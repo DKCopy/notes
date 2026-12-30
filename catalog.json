@@ -658,7 +658,7 @@
   {
     "id": "6681802",
     "date": "2011-08-12",
-    "title": "构建tcpdump/wireshark pcap文件",
+    "title": "经典 PCAP：字节序、时间精度与截断记录",
     "topic": "网络协议与运维",
     "source": "https://blog.csdn.net/force_eagle/article/details/6681802"
   },
@@ -700,7 +700,7 @@
   {
     "id": "5275572",
     "date": "2010-01-31",
-    "title": "在内核中分配物理地址连续的大内存.",
+    "title": "Linux 内核连续内存分配：从 order 到分配器选择",
     "topic": "系统与硬件",
     "source": "https://blog.csdn.net/force_eagle/article/details/5275572"
   },
@@ -728,7 +728,7 @@
   {
     "id": "4555314",
     "date": "2009-09-15",
-    "title": "linux内核ip分片函数ip_fragment解析",
+    "title": "IPv4 分片：从 MTU 算出长度、偏移与 MF 标志",
     "topic": "网络协议与运维",
     "source": "https://blog.csdn.net/force_eagle/article/details/4555314"
   },
@@ -763,7 +763,7 @@
   {
     "id": "4337951",
     "date": "2009-07-10",
-    "title": "通过Socket configuration controls 获取网络设备地址",
+    "title": "Linux：分别查询接口索引、IPv4 和 IPv6 地址",
     "topic": "网络协议与运维",
     "source": "https://blog.csdn.net/force_eagle/article/details/4337951"
   },
