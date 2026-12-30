@@ -315,7 +315,7 @@
   {
     "id": "82460631",
     "date": "2018-09-06",
-    "title": "DPDK与RSS详解",
+    "title": "DPDK RSS：从哈希、RETA 到接收队列",
     "topic": "高性能网络",
     "source": "https://blog.csdn.net/force_eagle/article/details/82460631"
   },
@@ -714,7 +714,7 @@
   {
     "id": "5061306",
     "date": "2009-12-23",
-    "title": "通过cURL获取web页面及http header信息",
+    "title": "libcurl：分别保存 HTTP 响应头和二进制正文",
     "topic": "网络协议与运维",
     "source": "https://blog.csdn.net/force_eagle/article/details/5061306"
   },
@@ -742,7 +742,7 @@
   {
     "id": "4348017",
     "date": "2009-07-14",
-    "title": "epoll机制详解",
+    "title": "Linux epoll：用管道对比 LT、ET 与未读数据",
     "topic": "系统与硬件",
     "source": "https://blog.csdn.net/force_eagle/article/details/4348017"
   },
